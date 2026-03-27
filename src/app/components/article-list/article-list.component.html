@@ -1,0 +1,31 @@
+<div class="article-list">
+  <div class="header">
+    <h2>Мои статьи</h2>
+    <button class="btn-primary" routerLink="/editor/new">+ Создать статью</button>
+  </div>
+
+  <div class="articles-grid">
+    @for (article of articles(); track article.id) {
+      <div class="article-card">
+        <h3>{{ article.title }}</h3>
+        <p class="preview">{{ getPreview(article.content) }}</p>
+        <div class="meta">
+          <span>{{ article.updatedAt | date:'dd.MM.yyyy' }}</span>
+          <span>количество аннотаций: {{ article.annotations?.length || 0 }}</span>
+        </div>
+        <div class="actions">
+          <button class="btn-view" [routerLink]="['/viewer', article.id]">Просмотр</button>
+          <button class="btn-edit" [routerLink]="['/editor', article.id]">Редактировать</button>
+          <button class="btn-delete" (click)="deleteArticle(article.id)">Удалить</button>
+        </div>
+      </div>
+    }
+
+    @if (articles().length === 0) {
+      <div class="empty-state">
+        <p>У вас пока нет статей</p>
+        <button class="btn-primary" routerLink="/editor/new">Создать первую статью</button>
+      </div>
+    }
+  </div>
+</div>

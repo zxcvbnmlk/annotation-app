@@ -1,0 +1,66 @@
+<div class="viewer-container">
+  <div class="viewer-header">
+    <button class="btn-back" routerLink="/">← Назад</button>
+    <h2>{{ articleTitle() }}</h2>
+    <div class="actions">
+      <div class="action-text">Выберите действие:   </div>
+      <button class="btn-edit" [routerLink]="['/editor', articleId()]">Редактировать</button>
+      <button
+        class="btn-annotate"
+        [class.active]="isAnnotating()"
+        (click)="startAnnotation()">
+        @if (!isAnnotating()) {
+          <span>Добавить аннотацию</span>
+        } @else {
+          <span>&times; Отменить</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="content-viewer" #contentContainer>
+    <!-- Аннотированный текст будет отображаться здесь -->
+  </div>
+
+  @if (showAnnotationModal()) {
+    <div class="modal-overlay" (click)="closeModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <h3>Добавить аннотацию</h3>
+
+        <div class="selected-text">
+          <strong>Выделенный текст:</strong>
+          <p>{{ selectedText() }}</p>
+        </div>
+
+        <div class="form-group">
+          <label>Цвет подчеркивания:</label>
+          <div class="color-picker">
+            @for (color of colors(); track color) {
+              <div
+                class="color-option"
+                [style.background-color]="color"
+                [class.selected]="selectedColor() === color"
+                (click)="selectColor(color)">
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Примечание:</label>
+          <textarea
+            [value]="annotationNote()"
+            (input)="updateAnnotationNote($event)"
+            placeholder="Введите примечание..."
+            rows="3">
+          </textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="closeModal()">Отмена</button>
+          <button class="btn-save" (click)="saveAnnotation()">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

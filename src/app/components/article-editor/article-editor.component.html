@@ -1,0 +1,41 @@
+<div class="editor-container">
+  <div class="editor-header">
+    <button class="btn-back" routerLink="/">← Назад</button>
+    <h2>{{ isNew() ? 'Создание статьи' : 'Редактирование статьи' }}</h2>
+    <button class="btn-save" (click)="saveArticle()">Сохранить</button>
+  </div>
+
+  <div class="editor-form">
+    <input
+      type="text"
+      [value]="articleTitle()"
+      (input)="updateTitle($event)"
+      placeholder="Заголовок статьи"
+      class="title-input"
+    />
+
+    <textarea
+      [value]="articleContent()"
+      (input)="onContentChange();updateContent($event)"
+      placeholder="Введите текст статьи здесь..."
+      class="content-input"
+    ></textarea>
+  </div>
+
+  @if (!isNew() && annotations().length > 0) {
+    <div class="annotations-section">
+      <h3>Аннотации ({{ annotations().length }})</h3>
+      <div class="annotations-list">
+        @for (ann of annotations(); track ann.id) {
+          <div class="annotation-item" [style.border-left-color]="ann.color">
+            <div class="annotation-text">
+              <strong>«{{ ann.text }}»</strong>
+            </div>
+            <div class="annotation-note">{{ ann.note }}</div>
+            <button class="btn-remove" (click)="removeAnnotation(ann.id)">&times;</button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
